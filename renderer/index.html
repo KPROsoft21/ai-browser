@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Browser</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ── Browser Chrome ─────────────────────────────────────── -->
+  <div id="chrome">
+
+    <!-- Tab Bar -->
+    <div id="tab-bar">
+      <div id="tl-spacer"></div>
+      <div id="tabs-list"></div>
+      <button id="new-tab-btn" title="New tab  Ctrl+T">
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/>
+        </svg>
+      </button>
+      <div id="tl-drag"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <div id="nav-bar">
+      <!-- Back / Forward / Reload -->
+      <div id="nav-btns">
+        <button class="nav-btn" id="btn-back" title="Back  Alt+←" disabled>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="13 16 7 10 13 4"/>
+          </svg>
+        </button>
+        <button class="nav-btn" id="btn-fwd" title="Forward  Alt+→" disabled>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="7 16 13 10 7 4"/>
+          </svg>
+        </button>
+        <button class="nav-btn" id="btn-reload" title="Reload  Ctrl+R">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 2 18 8 12 8"/>
+            <path d="M17.5 13a8 8 0 1 1-1.1-5.4"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Address / AI bar -->
+      <div id="addr-wrap" style="flex:1;min-width:0">
+        <div id="addr-bar">
+          <!-- Globe icon (left) -->
+          <span id="globe-icon" class="addr-icon">
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <circle cx="9" cy="9" r="7.5"/>
+              <line x1="1.5" y1="9" x2="16.5" y2="9"/>
+              <path d="M9 1.5a11.5 11.5 0 0 1 3 7.5 11.5 11.5 0 0 1-3 7.5 11.5 11.5 0 0 1-3-7.5 11.5 11.5 0 0 1 3-7.5z"/>
+            </svg>
+          </span>
+
+          <input id="addr-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Search or enter URL…  (Ctrl+Enter for AI)">
+
+          <!-- Bookmark button -->
+          <button id="bookmark-btn" class="addr-icon-btn" title="Bookmark this page">
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="9,1.5 10.8,6.6 16.1,6.7 11.9,9.9 13.4,15.1 9,12 4.6,15.1 6.2,9.9 1.9,6.7 7.2,6.6"/>
+            </svg>
+          </button>
+
+          <!-- AI sparkle button (right) -->
+          <button id="ai-btn" title="Ask AI  Ctrl+Enter">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="10 2 12.4 7.6 18.5 8.3 14.2 12.3 15.4 18.3 10 15.3 4.6 18.3 5.8 12.3 1.5 8.3 7.6 7.6"/>
+            </svg>
+            <span>Ask AI</span>
+          </button>
+        </div>
+      </div>
+      <!-- Right nav buttons -->
+      <div id="nav-right">
+        <button class="nav-btn" id="btn-history" title="History">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10" cy="10" r="8"/>
+            <polyline points="10 6 10 10 13 13"/>
+          </svg>
+        </button>
+        <button class="nav-btn" id="btn-bookmarks" title="Bookmarks">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 3h10a1 1 0 0 1 1 1v13l-6-3-6 3V4a1 1 0 0 1 1-1z"/>
+          </svg>
+        </button>
+        <button class="nav-btn" id="btn-settings" title="Settings">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10" cy="10" r="2.5"/>
+            <path d="M10 2v1.5M10 16.5V18M2 10h1.5M16.5 10H18M4.1 4.1l1.1 1.1M14.8 14.8l1.1 1.1M4.1 15.9l1.1-1.1M14.8 5.2l1.1-1.1"/>
+          </svg>
+        </button>
+      </div>
+
+    </div><!-- /nav-bar -->
+
+  </div><!-- /chrome -->
+
+  <!-- ── AI Status Toast ────────────────────────────────────── -->
+  <div id="ai-toast" class="hidden">
+    <div id="ai-toast-inner">
+      <div id="ai-dot"></div>
+      <span id="ai-msg">Processing…</span>
+      <button id="ai-stop" title="Stop AI">
+        <svg viewBox="0 0 12 12" fill="currentColor">
+          <rect x="2" y="2" width="8" height="8" rx="1"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Side Panel ───────────────────────────────────────── -->
+  <div id="side-panel" class="hidden">
+    <div id="panel-header">
+      <span id="panel-title">History</span>
+      <button id="panel-clear-btn" class="panel-clear-btn hidden" title="Clear all">Clear All</button>
+      <button id="panel-close" title="Close">
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="2" y1="2" x2="12" y2="12"/><line x1="12" y1="2" x2="2" y2="12"/>
+        </svg>
+      </button>
+    </div>
+    <div id="panel-search-wrap">
+      <input id="panel-search-input" type="text" placeholder="Search…" autocomplete="off" spellcheck="false">
+    </div>
+    <div id="panel-body"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

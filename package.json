@@ -1,0 +1,16 @@
+{
+  "name": "ai-browser",
+  "version": "1.0.0",
+  "description": "AI-powered web browser with natural language control",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.36.0",
+    "dotenv": "^16.4.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Tab</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg1:   #1a1a2e;
+      --bg2:   #252540;
+      --line:  rgba(255,255,255,.07);
+      --txt:   #d4d4f0;
+      --txt2:  #8888bb;
+      --txt3:  #55557a;
+      --accent:#7c3aed;
+      --acg2:  rgba(124,58,237,.12);
+      --acg:   rgba(124,58,237,.35);
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg1);
+      color: var(--txt);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      width: 100%;
+      max-width: 580px;
+      padding: 0 24px;
+      margin-top: -40px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .logo-text {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--txt);
+    }
+
+    .logo-text span { color: var(--accent); }
+
+    .search-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      height: 48px;
+      background: var(--bg2);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .search-bar:focus-within {
+      border-color: rgba(124,58,237,.55);
+      box-shadow: 0 0 0 3px var(--acg2);
+    }
+
+    .search-icon {
+      display: flex;
+      align-items: center;
+      padding: 0 12px 0 16px;
+      color: var(--txt3);
+      flex-shrink: 0;
+    }
+
+    .search-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    #search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--txt);
+      font-size: 15px;
+      font-family: inherit;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    #search-input::placeholder { color: var(--txt3); }
+
+    .search-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      height: 100%;
+      padding: 0 22px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity .15s;
+      flex-shrink: 0;
+    }
+
+    .search-btn:hover { opacity: .85; }
+
+    .shortcuts {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .shortcut {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      color: var(--txt2);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .12s, color .12s;
+    }
+
+    .shortcut:hover { background: rgba(124,58,237,.12); color: var(--txt); }
+
+    .shortcut svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+    .hint {
+      font-size: 12px;
+      color: var(--txt3);
+      text-align: center;
+    }
+
+    kbd {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 11px;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 20 20" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="10 2 12.4 7.6 18.5 8.3 14.2 12.3 15.4 18.3 10 15.3 4.6 18.3 5.8 12.3 1.5 8.3 7.6 7.6"/>
+        </svg>
+      </div>
+      <div class="logo-text">AI <span>Browser</span></div>
+    </div>
+
+    <div class="search-wrap">
+      <form class="search-bar" id="search-form" autocomplete="off">
+        <span class="search-icon">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="7.5" cy="7.5" r="5.5"/>
+            <line x1="11.5" y1="11.5" x2="16" y2="16"/>
+          </svg>
+        </span>
+        <input id="search-input" type="text" placeholder="Search the web or enter a URL…"
+               autofocus spellcheck="false">
+        <button class="search-btn" type="submit">Search</button>
+      </form>
+
+      <div class="shortcuts" id="shortcuts-container"></div>
+    </div>
+
+    <div class="hint">
+      Type a command in the address bar and press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> or click <kbd>Ask AI</kbd>
+    </div>
+
+  </div>
+
+  <script>
+    const SETTINGS_KEY = 'browser_settings';
+    const DEFAULT_SHORTCUTS = [
+      { label: 'Google',  url: 'https://www.google.com' },
+      { label: 'YouTube', url: 'https://www.youtube.com' },
+      { label: 'GitHub',  url: 'https://github.com' },
+      { label: 'Claude',  url: 'https://claude.ai' },
+    ];
+
+    const KNOWN_ICONS = {
+      'google.com': `<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="7.5"/><line x1="1.5" y1="9" x2="16.5" y2="9"/><path d="M9 1.5a11.5 11.5 0 0 1 3 7.5 11.5 11.5 0 0 1-3 7.5 11.5 11.5 0 0 1-3-7.5 11.5 11.5 0 0 1 3-7.5z"/></svg>`,
+      'youtube.com': `<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="16" height="12" rx="3"/><polygon points="7,6.5 13,9 7,11.5" fill="currentColor" stroke="none"/></svg>`,
+      'github.com': `<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9 1a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.82 1.23.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.66 7.66 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 9 1z"/></svg>`,
+      'claude.ai': `<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="9 2 11.5 7.5 17.5 8.2 13.3 12.1 14.5 18 9 15.1 3.5 18 4.7 12.1 0.5 8.2 6.5 7.5"/></svg>`,
+    };
+
+    const GLOBE_ICON = `<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="7.5"/><line x1="1.5" y1="9" x2="16.5" y2="9"/><path d="M9 1.5a11.5 11.5 0 0 1 3 7.5 11.5 11.5 0 0 1-3 7.5 11.5 11.5 0 0 1-3-7.5 11.5 11.5 0 0 1 3-7.5z"/></svg>`;
+
+    function getIconForUrl(url) {
+      try {
+        const host = new URL(url).hostname.replace(/^www\./, '');
+        for (const [key, svg] of Object.entries(KNOWN_ICONS)) {
+          if (host === key || host.endsWith('.' + key)) return svg;
+        }
+      } catch {}
+      return GLOBE_ICON;
+    }
+
+    function escHtml(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function getShortcuts() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null');
+        if (saved && Array.isArray(saved.shortcuts) && saved.shortcuts.length > 0) return saved.shortcuts;
+      } catch {}
+      return DEFAULT_SHORTCUTS;
+    }
+
+    function getSearchEngine() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null');
+        return saved && saved.searchEngine ? saved.searchEngine : 'google';
+      } catch { return 'google'; }
+    }
+
+    const SEARCH_URLS = {
+      google:     q => 'https://www.google.com/search?q=' + encodeURIComponent(q),
+      bing:       q => 'https://www.bing.com/search?q=' + encodeURIComponent(q),
+      duckduckgo: q => 'https://duckduckgo.com/?q=' + encodeURIComponent(q),
+      brave:      q => 'https://search.brave.com/search?q=' + encodeURIComponent(q),
+    };
+
+    function renderShortcuts() {
+      const shortcuts = getShortcuts();
+      const container = document.getElementById('shortcuts-container');
+      container.innerHTML = shortcuts.map(sc =>
+        `<a class="shortcut" href="${escHtml(sc.url)}">${getIconForUrl(sc.url)}${escHtml(sc.label)}</a>`
+      ).join('');
+    }
+
+    renderShortcuts();
+
+    document.getElementById('search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = document.getElementById('search-input').value.trim();
+      if (!q) return;
+      if (/^(https?:\/\/)/i.test(q)) {
+        window.location.href = q;
+      } else if (/^(www\.)?[a-zA-Z0-9-]+\.[a-zA-Z]{2,}(\/|$)/.test(q)) {
+        window.location.href = 'https://' + q;
+      } else {
+        const fn = SEARCH_URLS[getSearchEngine()] || SEARCH_URLS.google;
+        window.location.href = fn(q);
+      }
+    });
+  </script>
+</body>
+</html>
